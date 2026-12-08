@@ -1,21 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
-  <title>Redes Locais e Industriais</title>
-  
-
-   
+  <title>Redes Locais e Industriais — Modbus RTU</title>
 </head>
-
 <body>
 
   <header>
     <h1>Redes Locais e Industriais</h1>
-    <p>Arquitetura, cabeamento e protocolos de comunicação</p>
+    <p>Arquitetura, cabeamento e protocolos de comunicação, com estudo aprofundado do Modbus RTU</p>
   </header>
 
   <nav>
@@ -23,51 +18,50 @@
     <a href="#tecnologias">Tecnologias</a>
     <a href="#estrutura">Estrutura</a>
     <a href="#comunicacao">Comunicação</a>
+    <a href="#aplicacao">Aplicação</a>
     <a href="#desempenho">Desempenho</a>
+    <a href="#seguranca">Segurança</a>
+    <a href="#ascii">RTU × ASCII</a>
+    <a href="#caso">Estudo de caso</a>
   </nav>
 
   <main>
 
     <section id="inicio">
       <h2>O que são redes locais e industriais?</h2>
-
       <p>
-        As redes de comunicação permitem que computadores,
-        máquinas, sensores e sistemas troquem informações.
-        Na indústria, elas integram equipamentos e processos
-        de produção.
+        As redes de comunicação permitem que computadores, máquinas, sensores
+        e sistemas troquem informações. Na indústria, elas integram
+        equipamentos e processos de produção.
+      </p>
+      <p>
+        Entre os protocolos industriais, o <strong>Modbus</strong> é um dos mais
+        usados há décadas. Foi criado em 1979 pela Modicon (hoje Schneider
+        Electric) para a troca de dados entre CLPs, sensores, atuadores e
+        sistemas de supervisão (SCADA). É um protocolo aberto, simples e
+        independente de fabricante.
+      </p>
+      <p>
+        O <strong>Modbus RTU</strong> (Remote Terminal Unit) é a variante serial,
+        com codificação binária e arquitetura mestre/escravo. O Modbus ASCII usa
+        o mesmo modelo de dados com caracteres legíveis, e o Modbus TCP leva o
+        mesmo PDU sobre Ethernet (porta TCP 502).
       </p>
     </section>
 
     <section id="tecnologias">
       <h2>Principais tecnologias</h2>
-
-      <div class="cards">
-        <div class="card">
-          <h3>Redes corporativas</h3>
-          <p>Utilizadas para conectar computadores e dispositivos.</p>
-          <span class="tag">Ethernet</span>
-          <span class="tag">Wi-Fi</span>
-          <span class="tag">Fibra óptica</span>
-        </div>
-
-        <div class="card">
-          <h3>Redes industriais</h3>
-          <p>Utilizadas na comunicação de equipamentos industriais.</p>
-          <span class="tag">PROFINET</span>
-          <span class="tag">EtherNet/IP</span>
-          <span class="tag">Modbus</span>
-          <span class="tag">PROFIBUS</span>
-          <span class="tag">EtherCAT</span>
-          <span class="tag">OPC UA</span>
-        </div>
-      </div>
+      <ul>
+        <li><strong>Redes corporativas:</strong> utilizadas para conectar computadores e dispositivos (Ethernet, Wi-Fi e fibra óptica).</li>
+        <li><strong>Redes industriais:</strong> utilizadas na comunicação de equipamentos industriais (PROFINET, EtherNet/IP, Modbus, PROFIBUS, EtherCAT e OPC UA).</li>
+        <li><strong>Modbus serial (eixo deste trabalho):</strong> Modbus RTU e Modbus ASCII operando sobre RS-485 ou RS-232.</li>
+      </ul>
     </section>
 
     <section id="estrutura">
       <h2>Estrutura física e cabeamento</h2>
 
-      <h3>Meios de transmissão</h3>
+      <h3>Meios de transmissão em redes</h3>
       <ul>
         <li>Par trançado UTP e STP;</li>
         <li>Cabo coaxial;</li>
@@ -75,7 +69,7 @@
         <li>Comunicação sem fio.</li>
       </ul>
 
-      <h3>Conectores</h3>
+      <h3>Conectores em redes</h3>
       <ul>
         <li>RJ45;</li>
         <li>M12 industrial;</li>
@@ -83,7 +77,7 @@
         <li>Conectores ópticos LC e SC.</li>
       </ul>
 
-      <h3>Topologias</h3>
+      <h3>Topologias em redes</h3>
       <ul>
         <li>Estrela;</li>
         <li>Barramento;</li>
@@ -91,109 +85,459 @@
         <li>Árvore;</li>
         <li>Malha.</li>
       </ul>
+
+      <h3>Cabeamento do Modbus RTU</h3>
+      <ul>
+        <li><strong>Cabo:</strong> par trançado blindado (STP) com impedância característica nominal de 120 Ω. O trançado rejeita ruído de modo comum e a blindagem reduz a EMI.</li>
+        <li><strong>Bitola:</strong> em geral 24 AWG (0,22 mm²) ou superior; em trechos longos, 22 AWG ou mais grosso.</li>
+        <li><strong>Terceiro condutor:</strong> muitos projetos usam um condutor extra como referência (GND) para equalizar o potencial entre os nós.</li>
+        <li><strong>Derivações (stubs):</strong> evitar ou manter o mais curtas possível. Derivações longas causam reflexões. O cabo deve passar de nó em nó, sem ramificações em estrela.</li>
+      </ul>
+
+      <h3>Conectores usuais em campo</h3>
+      <table>
+        <tr>
+          <th>Conector</th>
+          <th>Uso típico</th>
+          <th>Sinais</th>
+        </tr>
+        <tr>
+          <td>Borne de rosca ou mola (2 ou 3 vias)</td>
+          <td>Medidores, inversores, CLPs, conversores</td>
+          <td>A (D+), B (D−) e GND</td>
+        </tr>
+        <tr>
+          <td>D-Sub 9 pinos (DB9)</td>
+          <td>Conversores USB/serial, CLPs, RS-232</td>
+          <td>RS-232: pino 2 RX, 3 TX, 5 GND. A pinagem RS-485 varia por fabricante.</td>
+        </tr>
+        <tr>
+          <td>RJ45</td>
+          <td>Alguns CLPs e módulos</td>
+          <td>Pinagem proprietária. Não é Ethernet quando usado para serial.</td>
+        </tr>
+      </table>
+      <p class="nota">
+        Os nomes A/B e D+/D− não são padronizados entre fabricantes. Se a
+        comunicação falhar, trocar os dois fios é um dos primeiros testes.
+      </p>
+
+      <h3>Topologias suportadas</h3>
+      <ul>
+        <li><strong>RS-485:</strong> barramento linear multiponto (daisy-chain), com um mestre e vários escravos no mesmo par.</li>
+        <li><strong>RS-232:</strong> ligação ponto a ponto, apenas dois dispositivos.</li>
+        <li><strong>Capacidade:</strong> até 32 cargas unitárias por segmento sem repetidores. O endereçamento lógico vai até 247 escravos, e redes maiores exigem repetidores ou transceptores de baixa carga.</li>
+      </ul>
     </section>
 
     <section id="comunicacao">
       <h2>Interface elétrica e transmissão</h2>
-
       <p>
-        Analisa como os dados são transformados em sinais
-        elétricos, ópticos ou de radiofrequência.
+        Analisa como os dados são transformados em sinais elétricos, ópticos
+        ou de radiofrequência, envolvendo sinalização e níveis elétricos,
+        alimentação pelo barramento, blindagem, aterramento e proteção contra
+        interferências.
       </p>
 
+      <h3>Sinalização diferencial no RS-485</h3>
+      <p>
+        A informação é transmitida pela diferença de tensão entre as linhas
+        A e B, e não pela tensão em relação ao terra. Um transceptor como o
+        MAX485 interpreta <code>A − B ≥ +200 mV</code> como nível lógico 1 e
+        <code>A − B ≤ −200 mV</code> como nível lógico 0. Como as duas linhas
+        carregam sinais opostos, o ruído que afeta ambas é cancelado na subtração.
+      </p>
+      <p>
+        A operação a 2 fios é half-duplex: só um nó transmite por vez. Os pinos
+        DE (habilita o transmissor, em nível alto) e /RE (habilita o receptor,
+        em nível baixo) são normalmente ligados juntos e comutados pelo
+        microcontrolador.
+      </p>
+
+      <table>
+        <tr>
+          <th>Característica</th>
+          <th>RS-232</th>
+          <th>RS-485</th>
+        </tr>
+        <tr>
+          <td>Sinalização</td>
+          <td>Referenciada ao terra</td>
+          <td>Diferencial</td>
+        </tr>
+        <tr>
+          <td>Níveis</td>
+          <td>Cerca de ±3 a ±15 V (tensão negativa = 1)</td>
+          <td>Diferença de ±200 mV ou mais</td>
+        </tr>
+        <tr>
+          <td>Topologia</td>
+          <td>Ponto a ponto</td>
+          <td>Multiponto</td>
+        </tr>
+        <tr>
+          <td>Distância típica</td>
+          <td>~15 m</td>
+          <td>Até 1.200 m</td>
+        </tr>
+        <tr>
+          <td>Imunidade a ruído</td>
+          <td>Baixa</td>
+          <td>Alta</td>
+        </tr>
+      </table>
+
+      <h3>Terminação e polarização</h3>
       <ul>
-        <li>Sinalização e níveis elétricos;</li>
-        <li>Alimentação pelo barramento;</li>
-        <li>Blindagem dos cabos;</li>
-        <li>Aterramento;</li>
-        <li>Proteção contra interferências.</li>
+        <li><strong>Terminação:</strong> resistor de 120 Ω entre A e B somente nas duas extremidades do barramento, casando com a impedância do cabo e evitando reflexões.</li>
+        <li><strong>Polarização (bias / fail-safe):</strong> com o barramento ocioso, as linhas ficam flutuando e o receptor pode ler ruído como dados. Um pull-up em uma linha e um pull-down na outra, aplicados em um único ponto (em geral no mestre), garantem o nível lógico 1 em idle.</li>
+      </ul>
+
+      <h3>Alimentação, isolação e ruído</h3>
+      <ul>
+        <li><strong>Alimentação:</strong> o Modbus RTU padrão não transporta energia no par de dados. Cada nó precisa de fonte separada.</li>
+        <li><strong>Blindagem:</strong> aterrada em um único ponto, para evitar laços de terra (ground loops).</li>
+        <li><strong>Isolação galvânica:</strong> separa o barramento da lógica e protege contra surtos e diferenças de potencial entre painéis.</li>
+        <li><strong>Boas práticas:</strong> afastar o cabo de potência, inversores e motores; cruzar a 90°; usar eletrodutos separados.</li>
       </ul>
 
       <h2>Protocolos de enlace</h2>
-
       <p>
-        Organizam a comunicação entre dispositivos,
-        definindo o envio, recebimento e verificação
-        das mensagens.
+        Organizam a comunicação entre dispositivos, definindo o método de acesso
+        ao meio, endereçamento, estrutura dos quadros e verificação de erros
+        por CRC ou paridade.
       </p>
 
+      <h3>Mestre/escravo no Modbus RTU</h3>
       <ul>
-        <li>Método de acesso ao meio;</li>
-        <li>Endereçamento;</li>
-        <li>Estrutura dos quadros;</li>
-        <li>Verificação de erros por CRC ou paridade.</li>
+        <li>Somente o mestre inicia a comunicação. Os escravos apenas respondem.</li>
+        <li>Cada escravo tem endereço único de 1 a 247.</li>
+        <li>O endereço 0 é broadcast: todos executam (somente escrita) e ninguém responde. Na prática é raro, justamente por não haver confirmação.</li>
+        <li>O mestre consulta os escravos um a um (polling), esperando a resposta antes de passar ao próximo.</li>
       </ul>
+
+      <h3>Delimitação do quadro</h3>
+      <p>
+        No RTU não há caracteres de início e fim. O quadro é delimitado por
+        silêncio no barramento: <strong>t3,5</strong> (3,5 tempos de caractere)
+        marca o início e o fim, e <strong>t1,5</strong> é o intervalo máximo
+        entre bytes do mesmo quadro. Passou disso, o quadro é descartado.
+        A 9.600 bps, t1,5 ≈ 1,72 ms e t3,5 ≈ 4,01 ms. Acima de 19.200 bps a
+        especificação fixa t1,5 = 750 µs e t3,5 = 1,75 ms.
+      </p>
+
+      <h3>Estrutura do quadro RTU (ADU / PDU)</h3>
+      <pre>| Silêncio (≥ 3,5 car.) | Endereço (1 byte) | Função (1 byte) | Dados (N bytes) | CRC-16 (2 bytes) | Silêncio (≥ 3,5 car.) |</pre>
+      <p>
+        Função + Dados formam o <strong>PDU</strong>, idêntico em RTU, ASCII e
+        TCP. O <strong>ADU</strong> é o PDU mais endereço e verificação de erro.
+        O quadro serial tem no máximo 256 bytes. O CRC é enviado com o byte
+        menos significativo primeiro (little-endian).
+      </p>
+
+      <h3>Como o CRC-16 é calculado</h3>
+      <ol>
+        <li>Inicia um registrador de 16 bits com 0xFFFF.</li>
+        <li>Para cada byte, faz XOR com o byte baixo do registrador.</li>
+        <li>Repete 8 vezes: se o bit menos significativo for 1, desloca à direita e faz XOR com 0xA001 (forma refletida de x¹⁶ + x¹⁵ + x² + 1); senão, só desloca.</li>
+        <li>O resultado é enviado com o byte baixo primeiro.</li>
+      </ol>
+    </section>
+
+    <section id="aplicacao">
+      <h2>Camada de aplicação: dados e funções</h2>
+
+      <h3>Tabelas de dados</h3>
+      <table>
+        <tr>
+          <th>Tipo</th>
+          <th>Tamanho</th>
+          <th>Acesso</th>
+          <th>Faixa lógica</th>
+          <th>Leitura</th>
+        </tr>
+        <tr>
+          <td>Coils</td>
+          <td>1 bit</td>
+          <td>Leitura e escrita</td>
+          <td>0xxxx</td>
+          <td>0x01</td>
+        </tr>
+        <tr>
+          <td>Discrete Inputs</td>
+          <td>1 bit</td>
+          <td>Somente leitura</td>
+          <td>1xxxx</td>
+          <td>0x02</td>
+        </tr>
+        <tr>
+          <td>Input Registers</td>
+          <td>16 bits</td>
+          <td>Somente leitura</td>
+          <td>3xxxx</td>
+          <td>0x04</td>
+        </tr>
+        <tr>
+          <td>Holding Registers</td>
+          <td>16 bits</td>
+          <td>Leitura e escrita</td>
+          <td>4xxxx</td>
+          <td>0x03</td>
+        </tr>
+      </table>
+      <p class="nota">
+        O endereço de protocolo (o que vai no quadro) começa em 0, e o endereço
+        lógico da documentação começa em 1. O registrador 40001 é enviado como
+        0x0000, e o 40108 como 0x006B. Confundir as duas bases é fonte comum
+        de erro.
+      </p>
+
+      <h3>Valores de 32 bits</h3>
+      <p>
+        Inteiros longos e floats IEEE 754 ocupam dois registradores
+        consecutivos. A ordem varia por fabricante: AB CD (palavra alta
+        primeiro), CD AB (word swap) e variações com bytes trocados. O float
+        25,5 vale 0x41CC0000: em AB CD vira 0x41CC, 0x0000; com word swap,
+        0x0000, 0x41CC.
+      </p>
+
+      <h3>Códigos de função</h3>
+      <table>
+        <tr>
+          <th>Código</th>
+          <th>Nome</th>
+          <th>Dado</th>
+        </tr>
+        <tr><td>0x01</td><td>Read Coils</td><td>Bit</td></tr>
+        <tr><td>0x02</td><td>Read Discrete Inputs</td><td>Bit</td></tr>
+        <tr><td>0x03</td><td>Read Holding Registers</td><td>16 bits</td></tr>
+        <tr><td>0x04</td><td>Read Input Registers</td><td>16 bits</td></tr>
+        <tr><td>0x05</td><td>Write Single Coil (0xFF00 liga, 0x0000 desliga)</td><td>Bit</td></tr>
+        <tr><td>0x06</td><td>Write Single Register</td><td>16 bits</td></tr>
+        <tr><td>0x0F</td><td>Write Multiple Coils</td><td>Bit</td></tr>
+        <tr><td>0x10</td><td>Write Multiple Registers</td><td>16 bits</td></tr>
+        <tr><td>0x17</td><td>Read/Write Multiple Registers</td><td>16 bits</td></tr>
+      </table>
+
+      <h3>Exceções</h3>
+      <p>
+        Se o pedido é válido (CRC correto) mas não pode ser atendido, o escravo
+        responde com o código da função + 0x80 e um código de exceção. Se o CRC
+        estiver errado, o quadro é simplesmente descartado e o mestre percebe
+        pelo timeout.
+      </p>
+      <table>
+        <tr>
+          <th>Código</th>
+          <th>Nome</th>
+          <th>Significado</th>
+        </tr>
+        <tr><td>01</td><td>Função ilegal</td><td>Função não suportada</td></tr>
+        <tr><td>02</td><td>Endereço de dados ilegal</td><td>Endereço ou faixa inexistente</td></tr>
+        <tr><td>03</td><td>Valor de dados ilegal</td><td>Valor ou quantidade inválidos</td></tr>
+        <tr><td>04</td><td>Falha no dispositivo escravo</td><td>Erro irrecuperável ao executar</td></tr>
+      </table>
     </section>
 
     <section id="desempenho">
       <h2>Desempenho das redes</h2>
-
       <table>
         <tr>
           <th>Parâmetro</th>
           <th>Descrição</th>
         </tr>
-
         <tr>
           <td>Velocidade</td>
           <td>Quantidade de dados transmitidos por segundo.</td>
         </tr>
-
         <tr>
           <td>Distância</td>
           <td>Comprimento máximo de comunicação.</td>
         </tr>
-
         <tr>
           <td>Determinismo</td>
           <td>Previsibilidade do tempo de resposta.</td>
         </tr>
-
         <tr>
           <td>Tempo de ciclo</td>
           <td>Tempo de atualização da comunicação.</td>
         </tr>
       </table>
 
-      <h3>Pirâmide da automação</h3>
+      <h3>Parâmetros do Modbus RTU</h3>
+      <ul>
+        <li><strong>Serial:</strong> 8 bits de dados; paridade Even (padrão da especificação), Odd ou None; 1 stop bit com paridade ou 2 sem paridade.</li>
+        <li><strong>Velocidades:</strong> 9.600 bps (padrão), 19.200, 38.400, 57.600 e 115.200 bps. Todos os nós devem ter a mesma configuração.</li>
+        <li><strong>Distância:</strong> quanto maior a taxa, menor o alcance. Cerca de 1.200 m em taxas baixas, e algumas centenas de metros em 115,2 kbps.</li>
+        <li><strong>Determinismo:</strong> como o mestre controla o meio, não há colisões. O ciclo é a soma de requisição, processamento e resposta de cada escravo. Timeouts e retries aumentam o ciclo. Agrupe leituras em blocos contíguos.</li>
+      </ul>
 
-      <div class="pyramid">
-        <div class="level l4">
-          Integração / IIoT / Nuvem
-        </div>
+      <h3>Pirâmide da automação (do nível mais baixo ao mais alto)</h3>
+      <ol>
+        <li><strong>Sensores e atuadores:</strong> nível de campo.</li>
+        <li><strong>Controle e processos:</strong> CLPs (atuação do Modbus RTU junto ao nível de campo).</li>
+        <li><strong>Supervisão:</strong> sistemas SCADA (recebem dados via gateways Modbus TCP).</li>
+        <li><strong>Integração / IIoT / Nuvem:</strong> nível corporativo.</li>
+      </ol>
+    </section>
 
-        <div class="level l3">
-          Supervisão
-        </div>
+    <section id="seguranca">
+      <h2>Segurança cibernética</h2>
+      <p>
+        O Modbus nasceu em redes fechadas e <strong>não tem autenticação,
+        criptografia nem controle de acesso</strong>.
+      </p>
 
-        <div class="level l2">
-          Controle e processos
-        </div>
+      <h3>Riscos</h3>
+      <ul>
+        <li>Injeção de comandos: qualquer nó no barramento pode agir como mestre e escrever em coils e registradores;</li>
+        <li>Escuta: os dados trafegam em claro;</li>
+        <li>Replay e spoofing: o endereço não prova identidade;</li>
+        <li>Negação de serviço por ruído ou transmissão contínua;</li>
+        <li>Exposição por gateways que convertem para TCP.</li>
+      </ul>
 
-        <div class="level l1">
-          Sensores e atuadores
-        </div>
-      </div>
+      <h3>Mitigações</h3>
+      <ul>
+        <li>Proteção física de cabos, painéis e conversores;</li>
+        <li>Segmentação de rede e firewalls industriais que filtram funções Modbus (por exemplo, bloqueando escritas);</li>
+        <li>VPN em acessos remotos;</li>
+        <li>Monitoramento de tráfego anômalo (IDS industrial);</li>
+        <li>Modbus/TCP Security (TLS) quando possível.</li>
+      </ul>
+    </section>
+
+    <section id="ascii">
+      <h2>Modbus ASCII e comparativo com RTU</h2>
+      <p>
+        No ASCII, cada byte vira dois caracteres hexadecimais (o byte 0x03
+        vira "0" e "3"). O quadro começa com <code>:</code> (0x3A) e termina com
+        CR/LF (0x0D 0x0A). A tolerância entre caracteres chega a 1 s, o que
+        favorece links lentos ou instáveis. A integridade é verificada por LRC:
+        soma dos bytes (sem delimitadores), módulo 256, em complemento de dois.
+      </p>
+
+      <table>
+        <tr>
+          <th>Atributo</th>
+          <th>Modbus RTU</th>
+          <th>Modbus ASCII</th>
+        </tr>
+        <tr>
+          <td>Codificação</td>
+          <td>Binária, 8 bits</td>
+          <td>Hexadecimal em ASCII, 7 bits</td>
+        </tr>
+        <tr>
+          <td>Delimitadores</td>
+          <td>Silêncio de 3,5 caracteres</td>
+          <td>":" no início; CR/LF no fim</td>
+        </tr>
+        <tr>
+          <td>Erro</td>
+          <td>CRC-16 (2 bytes)</td>
+          <td>LRC-8 (1 byte)</td>
+        </tr>
+        <tr>
+          <td>Tamanho da mensagem</td>
+          <td>Compacto</td>
+          <td>Cerca do dobro</td>
+        </tr>
+        <tr>
+          <td>Vazão</td>
+          <td>Alta</td>
+          <td>Cerca de 50% da do RTU</td>
+        </tr>
+        <tr>
+          <td>Intervalo entre caracteres</td>
+          <td>1,5 tempo de caractere</td>
+          <td>Até 1 s</td>
+        </tr>
+        <tr>
+          <td>Depuração</td>
+          <td>Exige analisador</td>
+          <td>Legível em terminal serial</td>
+        </tr>
+        <tr>
+          <td>Aplicação</td>
+          <td>Chão de fábrica, redes de alto desempenho</td>
+          <td>Links lentos, modems, legados, depuração</td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="caso">
+      <h2>Estudo de caso: decodificando um quadro</h2>
+      <p>
+        O mestre lê 2 Holding Registers a partir do endereço 0 (registrador
+        40001) do escravo 1. O escravo guarda temperatura = 250 (25,0 °C, com
+        resolução de 0,1) e umidade = 100.
+      </p>
+
+      <h3>Requisição do mestre</h3>
+      <pre>01 03 00 00 00 02 C4 0B</pre>
+      <table>
+        <tr><th>Bytes</th><th>Campo</th><th>Significado</th></tr>
+        <tr><td>01</td><td>Endereço</td><td>Escravo 1</td></tr>
+        <tr><td>03</td><td>Função</td><td>Read Holding Registers</td></tr>
+        <tr><td>00 00</td><td>Endereço inicial</td><td>Registrador 0 (40001)</td></tr>
+        <tr><td>00 02</td><td>Quantidade</td><td>2 registradores</td></tr>
+        <tr><td>C4 0B</td><td>CRC-16</td><td>0x0BC4, enviado com o byte baixo primeiro</td></tr>
+      </table>
+
+      <h3>Resposta do escravo</h3>
+      <pre>01 03 04 00 FA 00 64 DB E9</pre>
+      <table>
+        <tr><th>Bytes</th><th>Campo</th><th>Significado</th></tr>
+        <tr><td>01</td><td>Endereço</td><td>Escravo 1</td></tr>
+        <tr><td>03</td><td>Função</td><td>Eco da função</td></tr>
+        <tr><td>04</td><td>Byte count</td><td>4 bytes de dados</td></tr>
+        <tr><td>00 FA</td><td>Registrador 1</td><td>0x00FA = 250, ou 25,0 °C</td></tr>
+        <tr><td>00 64</td><td>Registrador 2</td><td>0x0064 = 100</td></tr>
+        <tr><td>DB E9</td><td>CRC-16</td><td>0xE9DB, enviado com o byte baixo primeiro</td></tr>
+      </table>
+
+      <h3>Validação do CRC</h3>
+      <p>
+        O CRC cobre todos os bytes, exceto o próprio CRC. Para
+        <code>01 03 00 00 00 02</code> o resultado é 0x0BC4 (enviado C4 0B).
+        Para <code>01 03 04 00 FA 00 64</code> é 0xE9DB (enviado DB E9). No
+        receptor, calcular o CRC sobre o quadro inteiro, incluindo o CRC
+        recebido, deve resultar em 0x0000.
+      </p>
+
+      <h3>Exceção e versão ASCII</h3>
+      <p>
+        Pedir um registrador inexistente gera a resposta
+        <code>01 83 02 C0 F1</code>: função 0x03 + 0x80 = 0x83 e exceção 02
+        (endereço ilegal). O mesmo pedido em ASCII é
+        <code>:010300000002FA</code> + CR LF: a soma dos bytes é 0x06 e o
+        complemento de dois é 0xFA.
+      </p>
     </section>
 
     <section>
       <h2>Conclusão</h2>
-
       <p>
-        As redes locais e industriais são fundamentais
-        para a comunicação entre computadores, máquinas
-        e sistemas de automação. Conhecer seus cabos,
-        protocolos e características permite compreender
-        melhor seu funcionamento e suas aplicações.
+        As redes locais e industriais são fundamentais para a comunicação entre
+        computadores, máquinas e sistemas de automação. Conhecer seus cabos,
+        protocolos e características permite compreender melhor seu
+        funcionamento e suas aplicações.
+      </p>
+      <p>
+        O Modbus RTU mostra bem esse conjunto: um meio físico simples (RS-485),
+        acesso ao meio controlado pelo mestre e um modelo de dados direto. Em
+        contrapartida, não oferece segurança nativa, o que exige proteção da
+        rede ao redor.
       </p>
     </section>
 
   </main>
 
   <footer>
-    <p>
-      Trabalho prático — Redes Locais e Industriais
-    </p>
+    <p>Trabalho prático — Redes Locais e Industriais</p>
+    <p>Fontes: Modbus Organization (modbus.org), folha de dados do MAX485 e slides do Prof. Carlos Roberto da Silva Filho.</p>
+   <p>by Gabriel Mafra Alves de Gois &trade; &copy;</p>
   </footer>
 
 </body>
